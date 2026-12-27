@@ -2,7 +2,7 @@
 
 Source of my personal site, [renanbazinin.com](https://renanbazinin.com): selected work, research, open source, experience and contact, plus a case-study page for each of my main projects.
 
-Built with React 19, React Router 7 and Vite. No UI or animation libraries: the styles are one CSS file with light and dark themes, and the Game of Life in the header is a small canvas component.
+Built with React 19, React Router 7 and Vite. No UI or animation libraries: the styles are one CSS file with light and dark themes, and the line of logos on the first screen moves with CSS alone.
 
 ## How it's built
 

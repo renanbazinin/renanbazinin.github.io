@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
 
-const BAR = { light: '#f6f8fa', dark: '#0b1021' };
+const BAR = { light: '#f6f8fa', dark: '#0d1016' };
 
 const current = () => {
   const set = document.documentElement.dataset.theme;

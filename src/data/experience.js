@@ -1,3 +1,68 @@
+// The line of logos on the first screen: the places I worked with, then the projects I contributed
+// to and the teams I mentored, newest first. `label` is the name written next to a mark that has no
+// text of its own; `how`, `name`, `what` and `when` are what a screen reader says. The current
+// employer is there as a logo only: its name is never written out.
+export const PLACES = [
+  {
+    id: 'fintech',
+    how: 'worked with',
+    name: 'Fintech company',
+    what: 'AI assistant and agents',
+    when: '2026 – now',
+    href: '/#experience',
+  },
+  {
+    id: 'reichman',
+    how: 'worked with',
+    name: 'Reichman University',
+    what: 'Nand to Tetris Web IDE',
+    when: '2025 – 26',
+    href: '/work/web-ide',
+  },
+  {
+    id: 'ono',
+    how: 'worked with',
+    name: 'Ono Academic College',
+    what: 'Creative Foraging Game',
+    when: '2025 – 26',
+    href: '/work/creative-foraging',
+  },
+  {
+    id: 'mta',
+    how: 'worked with',
+    name: 'Academic College of Tel Aviv-Yaffo (MTA)',
+    what: 'FocusFlow',
+    when: '2024 – 25',
+    href: '/work/focusflow',
+  },
+  {
+    id: 'nand2tetris',
+    how: 'contributed to',
+    name: 'Nand to Tetris',
+    label: 'Nand to Tetris',
+    what: '6 merged pull requests to its Web IDE',
+    when: '2025 – 26',
+    href: 'https://github.com/nand2tetris/web-ide/pulls?q=is%3Apr+author%3Arenanbazinin+is%3Amerged',
+  },
+  {
+    id: 'open-notebook',
+    how: 'contributed to',
+    name: 'Open Notebook',
+    label: 'Open Notebook',
+    what: 'Hebrew and right-to-left interface',
+    when: '2026',
+    href: 'https://github.com/lfnovo/open-notebook/pull/1762',
+  },
+  {
+    id: 'first', // in words only: its logo needs written permission from FIRST
+    how: 'mentored',
+    name: 'FIRST LEGO League',
+    what: 'Robotics teams',
+    when: '2016 – 17, 2020 – 21',
+    href: '/#experience',
+  },
+];
+
 // Newest first. Dates follow LinkedIn, except the Ono role, which follows the CV.
 export const EXPERIENCE = [
   {
@@ -74,7 +139,7 @@ export const EXPERIENCE = [
     org: 'Davidson Institute, high school',
     bullets: [
       'Hackathons (2nd place in a regional high-school hackathon, 2017) and teaching at a science summer camp for middle schoolers.',
-      'Mentored FIRST LEGO League robotics teams (2016 – 2021).',
+      'Mentored FIRST LEGO League robotics teams (2016 – 17 and 2020 – 21).',
     ],
   },
 ];

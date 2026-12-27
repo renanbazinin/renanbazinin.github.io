@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1021" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)" />
     <script>
       // Apply a saved theme before first paint so there is no flash, and match the browser toolbar to it.
@@ -12,7 +12,7 @@
         if (t === 'light' || t === 'dark') {
           document.documentElement.dataset.theme = t;
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-            m.content = t === 'light' ? '#f6f8fa' : '#0b1021';
+            m.content = t === 'light' ? '#f6f8fa' : '#0d1016';
           });
         }
       } catch (e) {}

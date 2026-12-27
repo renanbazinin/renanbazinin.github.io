@@ -1,10 +1,10 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
-import LifeCanvas from '../components/LifeCanvas';
 import CopyButton from '../components/CopyButton';
+import LogoLine from '../components/LogoLine';
 import SmartLink, { LinkRow } from '../components/SmartLink';
-import { ABOUT, HERO, PROFILE, PROOF, SKILLS } from '../data/profile';
+import { ABOUT, POINTS, PROFILE, PROOF, SKILLS } from '../data/profile';
 import { WORK } from '../data/work';
 import { MORE_PROJECTS } from '../data/projects';
 import { AWARDS, OPEN_SOURCE, PUBLICATIONS } from '../data/research';
@@ -26,101 +26,38 @@ function SectionHead({ id, path, title, children }) {
 }
 
 function Hero() {
-  const caseStudies = WORK.filter((w) => w.caseStudy);
-  const [paused, setPaused] = useState(false);
-  // The choice is remembered; read it after hydration so the prerendered markup still matches.
-  useEffect(() => {
-    try {
-      if (localStorage.getItem('life-paused') === '1') setPaused(true);
-    } catch {
-      // Storage blocked: the animation just starts unpaused.
-    }
-  }, []);
-  const togglePaused = () =>
-    setPaused((p) => {
-      try {
-        localStorage.setItem('life-paused', p ? '0' : '1');
-      } catch {
-        // Storage blocked: the choice lasts for this page view only.
-      }
-      return !p;
-    });
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <LifeCanvas paused={paused} />
-      <div className="wrap">
-        <div data-life-avoid>
-          <h1 id="hero-title" tabIndex={-1}>
-            {PROFILE.name}
-          </h1>
-          <p className="lede">
-            <b>{HERO.lead}</b> {HERO.intro}
-          </p>
-          <p className="meta">
-            {[...PROFILE.stack, PROFILE.degree].map((s, i) => (
-              <Fragment key={s}>
-                {i > 0 && ' '}
-                <span>{s}</span>
-              </Fragment>
-            ))}
-          </p>
-          <div className="ctas">
-            <a className="btn primary" href={PROFILE.cv}>
-              <Icon name="file" /> CV (PDF)
-            </a>
-            <a className="btn" href={`mailto:${PROFILE.email}`}>
-              <Icon name="mail" /> Email
-            </a>
-            <a className="btn" href={PROFILE.github} target="_blank" rel="noopener noreferrer">
-              <Icon name="github" /> GitHub<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a className="btn" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
-              <Icon name="linkedin" /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
-        </div>
-        <div className="term" data-life-avoid>
-          <div className="bar" aria-hidden="true">
-            <span className="dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="t">renan@bazinin: ~</span>
-          </div>
-          <div className="term-body">
-            <p className="cmd">
-              <span className="ps" aria-hidden="true">
-                renan@bazinin<i>:~$</i>{' '}
-              </span>
-              whoami
-            </p>
-            <p>{'full-stack developer · AI agents · fintech'}</p>
-            <p className="cmd">
-              <span className="ps" aria-hidden="true">
-                renan@bazinin<i>:~$</i>{' '}
-              </span>
-              ls work/
-            </p>
-            <p>
-              {caseStudies.map((w) => (
-                <Link key={w.slug} className="dir" to={`/work/${w.slug}`}>
-                  {w.slug}/
-                </Link>
-              ))}
-            </p>
-            <p className="cmd" aria-hidden="true">
-              <span className="ps">
-                renan@bazinin<i>:~$</i>{' '}
-              </span>
-              <span className="cursor" />
-            </p>
-          </div>
-        </div>
+      <div className="intro">
+        <img className="portrait" src={PROFILE.photo} alt="" width="104" height="104" />
+        <h1 id="hero-title" tabIndex={-1}>
+          {PROFILE.name}
+        </h1>
+        <ul className="points" aria-label="What I do">
+          {POINTS.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <ul aria-label="Contact">
+          <li>
+            <SmartLink href={PROFILE.cv}>CV</SmartLink>
+          </li>
+          <li>
+            <a href={`mailto:${PROFILE.email}`}>Email</a>
+          </li>
+          <li>
+            <SmartLink href={PROFILE.github} showExternal={false}>
+              GitHub
+            </SmartLink>
+          </li>
+          <li>
+            <SmartLink href={PROFILE.linkedin} showExternal={false}>
+              LinkedIn
+            </SmartLink>
+          </li>
+        </ul>
       </div>
-      <button type="button" className="tool life-toggle" aria-pressed={paused} onClick={togglePaused} data-life-avoid>
-        pause animation
-      </button>
+      <LogoLine />
     </section>
   );
 }

@@ -6,16 +6,15 @@ export const PROFILE = {
   github: 'https://github.com/renanbazinin',
   linkedin: 'https://www.linkedin.com/in/renan-bazinin',
   cv: '/Renan-Bazinin-CV.pdf',
+  photo: '/portrait.webp', // cropped from the picture of the GitHub profile
   site: 'https://renanbazinin.com',
   stack: ['React', 'TypeScript', 'Node.js', 'Python'],
   degree: 'B.Sc. Computer Science, MTA',
   languages: 'Hebrew (native), English (fluent)',
 };
 
-export const HERO = {
-  lead: 'Full-stack developer in fintech.',
-  intro: 'I build an AI assistant and its agent features. Outside work: research, open source and Forktown.',
-};
+// The row under the name on the first screen.
+export const POINTS = ['Full stack', 'AI agents', 'Harness engineering'];
 
 // Highlights under the hero, printed like `cat highlights.txt`. Each line links to its evidence.
 export const PROOF = [
