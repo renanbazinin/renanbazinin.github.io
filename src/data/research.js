@@ -53,8 +53,8 @@ export const OPEN_SOURCE = [
   },
   {
     repo: 'lfnovo/open-notebook',
-    what: "App-wide right-to-left direction and Arabic support, continuing naifs2015's Arabic translation PR (#1277). Open PR, marked by the maintainer as the canonical one for Arabic.",
-    href: 'https://github.com/lfnovo/open-notebook/pull/1367',
+    what: "Hebrew interface, plus right-to-left layout and Arabic support that the maintainer merged as smaller PRs crediting my commits. The Arabic work continued naifs2015's translation PR (#1277).",
+    href: 'https://github.com/lfnovo/open-notebook/pull/1762',
   },
   {
     repo: 'nand2tetris/projects',
