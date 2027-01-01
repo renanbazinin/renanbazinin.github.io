@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Nav from './components/Nav';
 import SmartLink from './components/SmartLink';
@@ -95,6 +95,15 @@ function useRouteFocus(location) {
   }, [location.pathname, location.hash, location.key, navType]);
 }
 
+function CopyrightYear() {
+  // Match the prerendered HTML first, then refresh even if the last build was last year.
+  const [year, setYear] = useState(import.meta.env.BUILD_YEAR);
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+  return year;
+}
+
 export default function App() {
   const location = useLocation();
   usePageMeta(location.pathname);
@@ -123,8 +132,8 @@ export default function App() {
           <span>
             <span className="ps">renan@bazinin:~$</span> exit
           </span>
-          <span suppressHydrationWarning>
-            © {new Date().getFullYear()} {PROFILE.name} ·{' '}
+          <span>
+            © <CopyrightYear /> {PROFILE.name} ·{' '}
             <SmartLink href="https://github.com/renanbazinin/renanbazinin.github.io" showExternal={false}>
               site source
             </SmartLink>
